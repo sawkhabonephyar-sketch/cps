@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - CampStore</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="home-header">
+    <a href="index.html" class="logo">CampStore</a>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search gear...">
+      <span>🔍</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">About</a>
+      <a href="membership.html">Membership</a>
+      <a href="login.html">Login</a>
+      <a href="cart.html">🛒 My Cart</a>
+    </nav>
+  </header>
+
+  <section class="contact-page">
+    <div class="contact-container">
+      
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>Have questions about our camping gears or services? Drop us a message, and our outdoor experts will guide you right away.</p>
+        
+        <div class="info-details">
+          <div class="info-item">
+            <span class="icon">📍</span>
+            <p><strong>Basecamp Location:</strong><br>123 Adventure Road, Bahan Township, Yangon, Myanmar</p>
+          </div>
+          <div class="info-item">
+            <span class="icon">📞</span>
+            <p><strong>Hotline Support:</strong><br>+95 9 123456789, +95 9 987654321</p>
+          </div>
+          <div class="info-item">
+            <span class="icon">✉️</span>
+            <p><strong>Email Address:</strong><br>support@campstore.com, info@campstore.com</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrapper">
+        <h2>Send Us a Message</h2>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Your message has been successfully sent to CampStore.'); this.reset();">
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="Your Email" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="How can we help you?" required>
+          </div>
+
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="contact-submit-btn">Send Message</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  </section>
+  
+  <footer class="main-footer">
+    <div class="footer-container">
+      
+      <div class="footer-section">
+        <h3>CampStore</h3>
+        <p style="margin-bottom: 15px;">Your ultimate destination for premium outdoor and wilderness gears. We equip your adventures with safety and comfort.</p>
+        <p>📍 Yangon, Myanmar</p>
+        <p>📞 +95 9 123456789</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Explore</h3>
+        <ul>
+          <li><a href="index.html">Home Base</a></li>
+          <li><a href="product.html">All Products</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="membership.html">Join Club</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Gear Categories</h3>
+        <ul>
+          <li><a href="productdetail.html">Adventure Tents</a></li>
+          <li><a href="product.html">Hiking Backpacks</a></li>
+          <li><a href="product.html">Sleeping Bags</a></li>
+          <li><a href="product.html">Camp Comforts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Follow Our Trek</h3>
+        <p>Stay connected with us on social platforms for regular outdoor updates, camping tips, and gear drops.</p>
+        
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" class="social-icon fb" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://instagram.com" target="_blank" class="social-icon ig" title="Instagram">IG</a>
+          <a href="https://twitter.com" target="_blank" class="social-icon tw" title="Twitter">X</a>
+          <a href="https://youtube.com" target="_blank" class="social-icon yt" title="YouTube">YT</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 CampStore Premium Wilderness Gear. All rights reserved. Designed for Academic Web Assignment.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

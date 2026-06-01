@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="home-header">
+    <a href="index.html" class="logo">CampStore</a>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search gear...">
+      <span>🔍</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">About</a>
+      <a href="membership.html">Membership</a>
+      <a href="login.html">Login</a>
+      <a href="cart.html">🛒 My Cart</a>
+    </nav>
+  </header>
+ <section class="membership-page">
+    
+    <div class="membership-left">
+      <div class="member-club-badge">Adventure Club</div>
+      <h1>Join Our Community of Outdoor Explorers</h1>
+      <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 10px;">Get exclusive access to trail tips, premium product discount rates, and community gear testing events.</p>
+      
+      <div class="member-info-box">
+        <h2>🎁 Member Discounts</h2>
+        <p>
+          Members automatically receive premium special offers, early access to new seasonal product drops, and exclusive discounts on top-tier camping equipment.
+        </p>
+      </div>
+
+      <div class="member-info-box">
+        <h2>🏕️ Expert Recommendations</h2>
+        <p>
+          Receive curated product guides, personalized camping gear recommendations, and step-by-step assistance from seasoned outdoor adventurers.
+        </p>
+      </div>
+    </div>
+
+    <div class="membership-right">
+      <form class="membership-card" onsubmit="event.preventDefault(); alert('Registration Complete! Welcome to the Club.'); window.location.href='login.html';">
+        <h2>Create Account</h2>
+        <p class="form-subtitle">Fill in the fields below to join the Adventure Club today.</p>
+        
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="e.g. John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="name@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+95 9..." required>
+        </div>
+
+        <div class="form-group">
+          <label>Membership Tier</label>
+          <select required>
+            <option value="" disabled selected>Select Membership Type</option>
+            <option value="basic">Basic Camper (Free)</option>
+            <option value="elite">Elite Adventurer ($10 / Month)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; height: 46px; font-size: 15px; margin-top: 10px;">Register Account</button>
+        
+        <p class="form-footer-text">
+          Already a member? <a href="login.html">Log In Here</a>
+        </p>
+      </form>
+    </div>
+
+  </section>
+  
+  <footer class="main-footer">
+    <div class="footer-container">
+      
+      <div class="footer-section">
+        <h3>CampStore</h3>
+        <p style="margin-bottom: 15px;">Your ultimate destination for premium outdoor and wilderness gears. We equip your adventures with safety and comfort.</p>
+        <p>📍 Yangon, Myanmar</p>
+        <p>📞 +95 9 123456789</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Explore</h3>
+        <ul>
+          <li><a href="index.html">Home Base</a></li>
+          <li><a href="product.html">All Products</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="membership.html">Join Club</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Gear Categories</h3>
+        <ul>
+          <li><a href="productdetail.html">Adventure Tents</a></li>
+          <li><a href="product.html">Hiking Backpacks</a></li>
+          <li><a href="product.html">Sleeping Bags</a></li>
+          <li><a href="product.html">Camp Comforts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Follow Our Trek</h3>
+        <p>Stay connected with us on social platforms for regular outdoor updates, camping tips, and gear drops.</p>
+        
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" class="social-icon fb" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://instagram.com" target="_blank" class="social-icon ig" title="Instagram">IG</a>
+          <a href="https://twitter.com" target="_blank" class="social-icon tw" title="Twitter">X</a>
+          <a href="https://youtube.com" target="_blank" class="social-icon yt" title="YouTube">YT</a>
+        </div>
+      </div>
+
+    </div>
+
+  <footer class="main-footer">
+    <div class="footer-container">
+      
+      <div class="footer-section">
+        <h3>CampStore</h3>
+        <p style="margin-bottom: 15px;">Your ultimate destination for premium outdoor and wilderness gears. We equip your adventures with safety and comfort.</p>
+        <p>📍 Yangon, Myanmar</p>
+        <p>📞 +95 9 123456789</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Explore</h3>
+        <ul>
+          <li><a href="index.html">Home Base</a></li>
+          <li><a href="product.html">All Products</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="membership.html">Join Club</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Gear Categories</h3>
+        <ul>
+          <li><a href="productdetail.html">Adventure Tents</a></li>
+          <li><a href="product.html">Hiking Backpacks</a></li>
+          <li><a href="product.html">Sleeping Bags</a></li>
+          <li><a href="product.html">Camp Comforts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Follow Our Trek</h3>
+        <p>Stay connected with us on social platforms for regular outdoor updates, camping tips, and gear drops.</p>
+        
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" class="social-icon fb" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://instagram.com" target="_blank" class="social-icon ig" title="Instagram">IG</a>
+          <a href="https://twitter.com" target="_blank" class="social-icon tw" title="Twitter">X</a>
+          <a href="https://youtube.com" target="_blank" class="social-icon yt" title="YouTube">YT</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 CampStore Premium Wilderness Gear. All rights reserved. Designed for Academic Web Assignment.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

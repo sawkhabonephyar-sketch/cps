@@ -1,0 +1,1122 @@
+/* ==========================================================================
+   1. GLOBAL STYLES & VARIABLE DEFINITIONS
+   ========================================================================== */
+:root {
+  --primary: #2d4a3e;          /* Forest Green */
+  --primary-hover: #1f342b;    
+  --accent: #dca163;           /* Campfire Amber / Gold */
+  --accent-hover: #c68f52;     
+  --bg-light: #f4f6f5;         /* Light Canvas Grey */
+  --bg-card: #ffffff;          
+  --text-main: #1c2220;        
+  --text-muted: #606c66;       
+  --border-color: #dee3e0;     
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --shadow: 0 6px 18px rgba(28, 34, 32, 0.06);
+  --transition: all 0.25s ease-in-out;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: var(--bg-light);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Common Components */
+.btn-primary {
+  background: var(--primary);
+  color: white !important;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: white !important;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+
+/* ==========================================================================
+   2. HEADERS & NAVIGATION
+   ========================================================================== */
+.home-header, .simple-header, .top-grey {
+  background: var(--bg-card);
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+  gap: 20px;
+}
+
+.logo, .small-logo {
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+.search-bar {
+  flex: 0 1 500px;
+  height: 44px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-light);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+}
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.nav-links a {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 14px;
+}
+.nav-links a:hover {
+  background: var(--bg-light);
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   3. HOME PAGE (index.html) & CATALOG (product.html)
+   ========================================================================== */
+.home-banner {
+  width: 90%;
+  height: 250px;
+  margin: 30px auto;
+  background: linear-gradient(rgba(45, 74, 62, 0.5), rgba(45, 74, 62, 0.7)), 
+              url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4') center/cover no-repeat;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+}
+.home-banner h1 {
+  font-size: 36px;
+  color: white;
+  font-weight: 700;
+}
+
+.home-products {
+  width: 90%;
+  margin: 0 auto 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.home-column h2 {
+  font-size: 22px;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.home-product-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.home-product-card img {
+  width: 100%;
+  height: 160px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+.home-product-card h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.home-product-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.add-to-cart-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.add-to-cart-btn:hover {
+  background: var(--accent-hover);
+}
+
+/* ==========================================================================
+   4. PRODUCT DETAIL PAGE (productdetail.html)
+   ========================================================================== */
+.detail-page {
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  gap: 40px;
+}
+.detail-left {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.main-product-photo img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+.thumb-row {
+  border-top: 1px solid var(--border-color);
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+.thumb-row img {
+  width: 70px;
+  height: 50px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.detail-right h1 {
+  font-size: 30px;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+.price-stock {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.price-stock span:first-child {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.price-stock span:last-child {
+  font-size: 12px;
+  background: #e1f2e2;
+  color: #1e4620;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.product-description {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 20px 0;
+}
+
+/* ==========================================================================
+   5. SHOPPING CART PAGE (cart.html)
+   ========================================================================== */
+.cart-page {
+  padding: 40px 5%;
+}
+.cart-box {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 55% 1px 40%;
+  padding: 30px;
+  gap: 20px;
+}
+.cart-left h2, .cart-right h2 {
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+.vertical-line {
+  background: var(--border-color);
+}
+.empty-cart-msg {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   6. ABOUT, MEMBERSHIP & LOGIN PAGES
+   ========================================================================== */
+.about-page {
+  width: 90%;
+  margin: 40px auto;
+}
+.about-banner {
+  height: 120px;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  margin-bottom: 30px;
+}
+.about-content {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: 40px;
+}
+.about-photo img {
+  border-radius: var(--radius-md);
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+}
+.about-text h2 {
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   10. PREMIUM MEMBERSHIP PAGE STYLES
+   ========================================================================== */
+.membership-page {
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+/* ဘယ်ဘက်ခြမ်း အကျိုးကျေးဇူးပြကွက်များ */
+.membership-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.member-club-badge {
+  width: max-content;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 10px rgba(220, 161, 99, 0.2);
+}
+
+.membership-left h1 {
+  font-size: 32px;
+  color: var(--primary);
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.member-info-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 25px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.member-info-box:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.member-info-box h2 {
+  font-size: 18px;
+  color: var(--primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.member-info-box p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ညာဘက်ခြမ်း မှတ်ပုံတင် Form ဒီဇိုင်း */
+.membership-right {
+  display: flex;
+  justify-content: center;
+}
+
+.membership-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 40px 30px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.membership-card h2 {
+  font-size: 24px;
+  color: var(--primary);
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.membership-card .form-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 25px;
+}
+
+/* Input နှင့် Select Group များ ပုံစံချခြင်း */
+.form-group {
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.membership-card input, 
+.membership-card select {
+  width: 100%;
+  height: 46px;
+  padding: 0 15px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-light);
+  border-radius: var(--radius-sm);
+  outline: none;
+  font-size: 14px;
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+/* Input အကွက်ကိုနှိပ်လိုက်ရင် အရောင်ပြောင်းသွားမည့် Focus Effect */
+.membership-card input:focus, 
+.membership-card select:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(45, 74, 62, 0.1);
+}
+
+.form-footer-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 20px;
+}
+
+.form-footer-text a {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.form-footer-text a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive ဖုန်းမျက်နှာပြင်ပြင်ဆင်ချက် */
+@media (max-width: 850px) {
+  .membership-page {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    width: 92%;
+  }
+}
+/* ==========================================================================
+   11. PREMIUM MODERN LOGIN PAGE STYLES
+   ========================================================================== */
+.login-page {
+  min-height: calc(100vh - 150px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: var(--bg-light); /* နူးညံ့သော နောက်ခံအရောင် */
+}
+
+/* Login Form တစ်ခုလုံးကို ထိန်းချုပ်မည့် Card */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  padding: 40px 30px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+/* Profile Photo နေရာကို ခေတ်မီအိုင်ကွန်ပုံစံ ပြုပြင်ခြင်း */
+.profile-photo {
+  width: 90px;
+  height: 90px;
+  background: var(--primary); /* Forest Green */
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 25px;
+  box-shadow: 0 4px 10px rgba(45, 74, 62, 0.2);
+}
+
+.login-card h2 {
+  font-size: 24px;
+  color: var(--primary);
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+/* စာရိုက်ရမည့် Input Box များ ပုံစံချခြင်း */
+.login-form .form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.login-form label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.login-form input {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-light);
+  border-radius: var(--radius-sm);
+  outline: none;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+/* Input အကွက်ကို နှိပ်လိုက်သည့်အခါ Focus Effect */
+.login-form input:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(45, 74, 62, 0.1);
+}
+
+/* Forgot Password ခလုတ်ပုံစံ */
+.forgot-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 25px;
+}
+
+.login-form .forgot {
+  font-size: 13px;
+  color: var(--accent); /* Amber/Gold Color */
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.login-form .forgot:hover {
+  text-decoration: underline;
+}
+
+/* Login Submit Button */
+.login-btn {
+  width: 100%;
+  height: 48px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.login-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+/* အကောင့်မရှိသေးသူများအတွက် Register Link */
+.login-footer-text {
+  margin-top: 25px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.login-footer-text a {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.login-footer-text a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   7. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 850px) {
+  .home-products, .detail-page, .cart-box, .about-content, .membership-page {
+    grid-template-columns: 1fr;
+  }
+  .vertical-line {
+    display: none;
+  }
+}
+/* ==========================================================================
+   8. MODERN FOOTER & SOCIAL MEDIA ICONS DESIGN
+   ========================================================================== */
+.main-footer {
+  background: var(--primary); /* Forest Green */
+  color: #ffffff;
+  padding: 60px 5% 30px;
+  margin-top: 60px;
+  border-top: 4px solid var(--accent); /* Campfire Amber Accent Border */
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 40px;
+}
+
+.footer-section h3 {
+  color: var(--accent); /* Amber/Gold Color */
+  font-size: 18px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-section p {
+  color: #c2cbc7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 12px;
+}
+
+.footer-section ul li a {
+  color: #c2cbc7;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.footer-section ul li a:hover {
+  color: var(--accent);
+  padding-left: 5px; /* Hover လိုက်ရင် အနည်းငယ် ရွေ့သွားမည့် UX Effect */
+}
+
+/* Social Media Icons Styling */
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: bold;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: var(--transition);
+}
+
+/* Social Media တစ်ခုချင်းစီကို Hover ထောက်ရင် ၎င်းတို့ရဲ့ ကိုယ်ပိုင် Brand Color ပေါ်လာစေရန် */
+.social-icon.fb:hover { background: #3b5998; border-color: #3b5998; }
+.social-icon.ig:hover { background: #e1306c; border-color: #e1306c; }
+.social-icon.tw:hover { background: #1da1f2; border-color: #1da1f2; }
+.social-icon.yt:hover { background: #ff0000; border-color: #ff0000; }
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+  color: #9cb0a6;
+  font-size: 13px;
+}
+
+/* Responsive ဖုန်းဗားရှင်းအတွက် ပြင်ဆင်ချက် */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .footer-bottom {
+    margin-top: 30px;
+  }
+}
+
+
+/* ==========================================================================
+   CATEGORY FILTER BUTTONS STYLES
+   ========================================================================== */
+.category-filter-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+/* Category ခလုတ်ပုံစံ */
+.filter-btn {
+  padding: 10px 20px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 14px;
+}
+
+.filter-btn:hover {
+  background: var(--bg-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* နှိပ်ထားသော ခလုတ်၏ အရောင်ဒီဇိုင်း (Forest Green နောက်ခံပြောင်းသွားမည်) */
+.filter-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(45, 74, 62, 0.2);
+}
+
+/* ==========================================================================
+   HERO BANNER CAROUSEL SLIDER STYLES
+   ========================================================================== */
+.home-banner-slider {
+  width: 100%;
+  height: 450px; /* Banner အမြင့် */
+  position: relative;
+  overflow: hidden;
+  background: #2d4a3e;
+  cursor: grab;
+}
+
+.home-banner-slider:active {
+  cursor: grabbing;
+}
+
+.banner-track {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Slide တစ်ခုချင်းစီကို တစ်ခုပေါ်တစ်ခု ထပ်ထားပြီး Fade Effect ဖြင့် ပြောင်းလဲခြင်း */
+.banner-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out; /* Slide ပြောင်းလဲချိန် ပျောက်/ပေါ်မှု ကြာချိန် */
+  z-index: 1;
+}
+
+.banner-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Banner အတွင်းရှိ စာသားများနှင့် ခလုတ်များ */
+.banner-content {
+  text-align: center;
+  color: #ffffff;
+  max-width: 700px;
+  padding: 0 20px;
+  user-select: none;
+}
+
+.banner-content h1 {
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.banner-content p {
+  font-size: 16px;
+  margin-bottom: 25px;
+  line-height: 1.5;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.banner-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: var(--accent, #dca163); /* Amber Color */
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: 0.3s ease;
+}
+
+.banner-btn:hover {
+  background: #c58d53;
+  transform: scale(1.05);
+}
+
+/* ဘယ်/ညာ မြှားခလုတ်များ */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+  transition: 0.3s;
+}
+
+.slider-arrow:hover {
+  background: var(--primary, #2d4a3e);
+}
+
+.slider-arrow.prev { left: 20px; }
+.slider-arrow.next { right: 20px; }
+
+/* အောက်ခြေက အစက်ကလေးများ (Dots) */
+.slider-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dot.active, .dot:hover {
+  background: #ffffff;
+  transform: scale(1.2);
+}
+
+:root {
+  --primary: #2d4a3e;
+  --primary-hover: #1f332b;
+  --accent: #dca163;
+  --bg-light: #f4f6f5;
+  --text-main: #333333;
+  --border-color: #dee3e0;
+  --radius-md: 8px;
+  --radius-sm: 4px;
+  --shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* BANNER CAROUSEL */
+.home-banner-slider { width: 100%; height: 450px; position: relative; overflow: hidden; background: var(--primary); }
+.banner-track { width: 100%; height: 100%; position: relative; }
+.banner-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.8s ease; z-index: 1; }
+.banner-slide.active { opacity: 1; z-index: 2; }
+.banner-content { text-align: center; color: white; max-width: 600px; padding: 20px; }
+.banner-btn { display: inline-block; padding: 10px 25px; background: var(--accent); color: white; text-decoration: none; border-radius: 4px; font-weight: bold; margin-top: 15px; }
+.slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.3); color: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; z-index: 10; font-size: 18px; }
+.slider-arrow.prev { left: 15px; } .slider-arrow.next { right: 15px; }
+.slider-dots { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+.dot { width: 10px; height: 10px; background: rgba(255,255,255,0.4); border-radius: 50%; cursor: pointer; }
+.dot.active { background: white; }
+
+/* DRAGGABLE SLIDER */
+.product-slider-wrapper { padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
+.draggable-slider { overflow-x: auto; cursor: grab; user-select: none; padding: 15px 0; scroll-behavior: smooth; }
+.draggable-slider::-webkit-scrollbar { display: none; }
+.draggable-slider.dragging-active { cursor: grabbing; scroll-behavior: auto; }
+.draggable-slider .slide-track { display: flex; gap: 20px; }
+.style-slide { min-width: 250px; background: #fff; padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); text-align: center; }
+.style-slide img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; }
+.style-slide a { text-decoration: none; color: var(--text-main); }
+
+/* MODERN LOGIN PAGE */
+.login-page { min-height: 80vh; display: flex; align-items: center; justify-content: center; background: var(--bg-light); padding: 20px; }
+.login-card { width: 100%; max-width: 400px; background: white; padding: 40px 30px; border-radius: var(--radius-md); box-shadow: var(--shadow); border: 1px solid var(--border-color); text-align: center; }
+.profile-photo { width: 80px; height: 80px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 20px; }
+.form-group { margin-bottom: 20px; text-align: left; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text-main); }
+.form-group input { width: 100%; height: 45px; padding: 0 15px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); outline: none; background: var(--bg-light); }
+.form-group input:focus { border-color: var(--primary); background: #fff; }
+.forgot-wrapper { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.forgot { font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 600; }
+.login-btn { width: 100%; height: 45px; background: var(--primary); color: white; border: none; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; }
+.login-footer-text { margin-top: 20px; font-size: 13px; color: #666; }
+.login-footer-text a { color: var(--primary); font-weight: bold; text-decoration: none; }
+
+/* PRODUCT CARDS GLOBAL BUTTON */
+.add-to-cart-btn { margin-top: 10px; width: 100%; padding: 10px; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; }
+.add-to-cart-btn:hover { background: var(--primary-hover); }
+
+/* ==========================================================================
+   CONTACT US PAGE STYLES
+   ========================================================================== */
+.contact-page {
+  padding: 60px 20px;
+  background-color: var(--bg-light, #f4f6f5);
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-container {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  background: #ffffff;
+  border-radius: var(--radius-md, 8px);
+  box-shadow: var(--shadow, 0 4px 15px rgba(0,0,0,0.05));
+  overflow: hidden;
+  border: 1px solid var(--border-color, #dee3e0);
+}
+
+/* Contact Info Side (Left) */
+.contact-info {
+  flex: 1;
+  background-color: var(--primary, #2d4a3e);
+  color: #ffffff;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-info h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.contact-info p {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.info-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.info-item .icon {
+  font-size: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.info-item p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Contact Form Side (Right) */
+.contact-form-wrapper {
+  flex: 1.3;
+  padding: 40px;
+}
+
+.contact-form-wrapper h2 {
+  font-size: 26px;
+  color: var(--primary, #2d4a3e);
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+.form-group-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-group-row .form-group {
+  flex: 1;
+}
+
+.contact-form .form-group {
+  margin-bottom: 20px;
+}
+
+.contact-form label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #555;
+  text-transform: uppercase;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color, #dee3e0);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg-light, #f4f6f5);
+  font-family: inherit;
+  outline: none;
+  transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--primary, #2d4a3e);
+  background: #ffffff;
+}
+
+.contact-submit-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--accent, #dca163);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm, 4px);
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.contact-submit-btn:hover {
+  background-color: #c58d53;
+  transform: translateY(-2px);
+}
+
+/* Responsive for Mobile Phones */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+  }
+  .form-group-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
